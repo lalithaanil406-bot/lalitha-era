@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131921">
+<title>Lalitha's Store | Smart Finds, Great Deals</title>
+<style>
+:root{--nav:#131921;--nav2:#232f3e;--gold:#febd69;--orange:#ff9900;--bg:#eaeded;--ink:#17202a;--muted:#667085;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:var(--nav);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+.top{display:flex;align-items:center;gap:18px;padding:13px max(4%,calc((100% - 1200px)/2));flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800;white-space:nowrap}.brand span{color:var(--gold)}
+.search{display:flex;flex:1;min-width:190px}.search input{width:100%;padding:12px;border:0;border-radius:5px 0 0 5px;font-size:15px}.search button{border:0;background:var(--gold);padding:0 17px;border-radius:0 5px 5px 0;font-weight:bold;cursor:pointer}
+.admin-open{background:transparent;border:1px solid #82909d;color:white;border-radius:5px;padding:10px 13px;cursor:pointer}
+nav{background:var(--nav2);padding:10px max(4%,calc((100% - 1200px)/2));display:flex;gap:20px;overflow:auto;color:#fff;font-size:13px}
+nav a{color:#fff;text-decoration:none;white-space:nowrap;cursor:pointer}
+.hero{max-width:1200px;margin:20px auto 0;padding:30px 5%;background:linear-gradient(110deg,#243b55,#141e30);color:white;border-radius:10px;min-height:190px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:clamp(26px,4vw,42px);margin:0 0 10px}.hero p{color:#e5edf5;max-width:540px;line-height:1.5;margin:0}.hero-tag{font-size:54px}
+.wrap{max-width:1200px;margin:24px auto;padding:0 16px 50px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 14px}.section-head h2{margin:0;font-size:22px}.count{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border-radius:9px;overflow:hidden;box-shadow:0 2px 7px #0000000d;display:flex;flex-direction:column;min-width:0}
+.photo{height:190px;background:#f7f7f7;display:flex;align-items:center;justify-content:center;padding:12px}.photo img{width:100%;height:100%;object-fit:contain}.placeholder{font-size:52px;color:#b6bec7}
+.info{padding:14px;display:flex;flex-direction:column;gap:9px;flex:1}.category{font-size:11px;color:#667085;text-transform:uppercase;letter-spacing:.7px}.info h3{font-size:16px;line-height:1.35;margin:0}.desc{font-size:13px;line-height:1.45;color:#596579;white-space:pre-wrap;flex:1}.price{font-weight:800;font-size:19px}.old{font-size:12px;color:#77808b;text-decoration:line-through;font-weight:400;margin-left:6px}.buy{display:block;text-align:center;background:var(--orange);color:#111;text-decoration:none;font-weight:700;padding:11px;border-radius:20px;font-size:14px}.buy:hover{background:#f7ca00}.video-review{margin-top:8px;border-top:1px solid #edf0f2;padding-top:10px}.video-review b{display:block;font-size:13px;margin-bottom:7px}.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:7px;background:#111}.reel-link{display:block;text-align:center;background:#f1e8ff;color:#54218a;text-decoration:none;padding:10px;border-radius:7px;font-size:13px;font-weight:700}.empty{background:#fff;border-radius:10px;text-align:center;padding:50px 15px;color:#667085}
+footer{background:#17212d;color:#d8e0e8;padding:26px 16px;text-align:center;font-size:12px;line-height:1.7}
+#admin{display:none;position:fixed;inset:0;background:#101820cc;z-index:10;overflow:auto;padding:24px 12px}
+.panel{max-width:760px;margin:20px auto;background:#fff;border-radius:12px;padding:22px;box-shadow:0 15px 50px #0005}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel h2{margin:0 0 8px}.close{border:0;background:#edf0f3;border-radius:50%;width:35px;height:35px;font-size:20px;cursor:pointer}
+.note{background:#fff7e6;border:1px solid #f4d49a;padding:11px;border-radius:7px;font-size:12px;line-height:1.5;margin:14px 0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}label{font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:6px}label.full{grid-column:1/-1}
+input,textarea,select{font:inherit;border:1px solid #cbd2d9;border-radius:6px;padding:10px;width:100%;min-width:0}textarea{min-height:90px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.primary,.secondary,.danger{border:0;border-radius:6px;padding:11px 15px;cursor:pointer;font-weight:700}.primary{background:#ffb84d}.secondary{background:#e8edf2}.danger{background:#ffe2df;color:#a12418}
+.manage{margin-top:25px;border-top:1px solid #e5e7eb;padding-top:18px}.manage-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #edf0f2}.manage-item img{width:48px;height:48px;object-fit:contain;background:#f4f5f6;border-radius:5px}.manage-item .grow{flex:1;min-width:0}.manage-item strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.manage-item small{color:#667085}
+@media(max-width:600px){.top{gap:10px}.brand{font-size:20px}.admin-open{padding:9px}.hero{margin:12px 10px 0;min-height:155px}.hero-tag{font-size:38px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:145px}.info{padding:10px}.info h3{font-size:14px}.desc{font-size:12px}.price{font-size:17px}form{grid-template-columns:1fr}.panel{padding:16px}.manage-item{align-items:flex-start}}
+</style></head>
+<body>
+<header><div class="top">
+  <div class="brand">Lalitha's <span>Store</span></div>
+  <div class="search"><input id="search" placeholder="Search products and deals..." aria-label="Search products"><button onclick="render()">Search</button></div>
+  <button class="admin-open" onclick="openAdmin()">Admin</button>
+</div><nav><a onclick="setCategory('All')">All products</a><a onclick="setCategory('Electronics')">Electronics</a><a onclick="setCategory('Home')">Home & Kitchen</a><a onclick="setCategory('Fashion')">Fashion</a><a onclick="setCategory('Beauty')">Beauty</a><a onclick="setCategory('Other')">More</a></nav></header>
+<section class="hero"><div><h1>Find your next favourite.</h1><p>Handpicked products, useful finds and great deals — all in one place. Explore our picks and shop securely on Amazon.</p></div><div class="hero-tag">🛍️</div></section>
+<main class="wrap"><div class="section-head"><h2 id="heading">Featured finds</h2><span class="count" id="count"></span></div><div id="products" class="grid"></div></main>
+<footer><strong>Lalitha's Store</strong><br>As an Amazon Associate, I may earn from qualifying purchases. Product prices and availability may change; please check the details on Amazon before buying.<br>We send you to Amazon to complete your purchase. Lalitha's Store does not process payments.</footer>
+<div id="admin"><div class="panel">
+<div class="panel-head"><div><h2>Store admin</h2><div style="font-size:13px;color:#667085">Add and manage your product listings</div></div><button class="close" onclick="closeAdmin()">×</button></div>
+<div id="loginBox"><div class="note"><b>Demo admin access:</b> This starter version stores products in this browser only. The demo PIN is <b>2468</b>. Change the PIN in the HTML before sharing or deploying. This is not secure authentication.</div><label>Admin PIN<input id="pin" type="password" inputmode="numeric" placeholder="Enter admin PIN"></label><div class="actions" style="margin-top:12px"><button class="primary" onclick="login()">Unlock dashboard</button></div></div>
+<div id="dashboard" style="display:none">
+<div class="note"><b>Important:</b> This is a front-end starter store. Product data is saved in this browser's local storage; it is not synced to other devices and uploaded images are stored locally. A real public store needs hosting, a database, secure admin login and privacy controls.</div>
+<form id="productForm">
+<input type="hidden" id="editId">
+<label>Product name *<input id="pname" required maxlength="100" placeholder="e.g. Wireless headphones"></label>
+<label>Category<select id="pcat"><option>Electronics</option><option>Home</option><option>Fashion</option><option>Beauty</option><option>Other</option></select></label>
+<label>Price (₹)<input id="price" type="number" min="0" step="0.01" placeholder="1499"></label>
+<label>Original price (₹)<input id="oldprice" type="number" min="0" step="0.01" placeholder="1999 (optional)"></label>
+<label class="full">Product description<textarea id="desc" maxlength="1200" placeholder="Describe the product and why people may like it..."></textarea></label>
+<label class="full">Product image<input id="image" type="file" accept="image/*"><small style="font-weight:400;color:#667085">Choose a product image from your device (max 2 MB).</small></label>
+<label class="full">Amazon affiliate URL *<input id="url" type="url" required placeholder="https://www.amazon.in/dp/...?...tag=YOURTAG"></label>
+<label class="full">Product review video URL (optional)<input id="video" type="url" placeholder="Paste your YouTube video or Instagram Reel link"></label>
+<div class="full actions"><button class="primary" type="submit">Save product</button><button class="secondary" type="button" onclick="resetForm()">Clear form</button><button class="secondary" type="button" onclick="logout()">Lock dashboard</button></div>
+</form><div class="manage"><h3>Manage products</h3><div id="manageList"></div></div>
+</div></div></div>
+<script>
+const KEY='lalitha_store_products_v1'; let category='All', products=[];
+try{products=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){products=[]}
+const money=n=>n!==''&&n!=null&&!isNaN(Number(n))?'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2}):'';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(products))}catch(e){alert('Storage is full. Try a smaller image (under 2 MB) or remove some products.');}}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function getVideoMarkup(url){
+ if(!url)return '';
+ try{
+  const u=new URL(url);
+  const host=u.hostname.replace(/^www\\./,'').toLowerCase();
+  if(host==='youtube.com'||host==='m.youtube.com'||host==='youtu.be'||host==='youtube-nocookie.com'){
+   let id='';
+   if(host==='youtu.be') id=u.pathname.slice(1).split('/')[0];
+   else if(u.pathname==='/watch') id=u.searchParams.get('v')||'';
+   else if(u.pathname.startsWith('/shorts/')) id=u.pathname.split('/')[2]||'';
+   else if(u.pathname.startsWith('/embed/')) id=u.pathname.split('/')[2]||'';
+   if(id && /^[A-Za-z0-9_-]{6,}$/.test(id)) return `<div class="video-review"><b>Watch the video review</b><iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/${id}" title="Product review video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+  }
+  if(host==='instagram.com'||host==='instagr.am'){
+   return `<div class="video-review"><b>Watch the Instagram Reel</b><a class="reel-link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">▶ Watch Reel on Instagram ↗</a></div>`;
+  }
+ }catch(e){}
+ return `<div class="video-review"><b>Product review video</b><a class="reel-link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">▶ Watch video ↗</a></div>`;
+}
+function render(){
+ const q='' document.getElementById('search').value.trim().toLowerCase();
+ const shown=products.filter(p=>(category==='All'||p.category===category)&&(!q||(p.name+' '+p.description+' '+p.category).toLowerCase().includes(q)));
+ document.getElementById('heading').textContent=category==='All'?'Featured finds':category;
+ document.getElementById('count').textContent=shown.length+' product'+(shown.length===1?'':'s');
+ const root=document.getElementById('products');
+ if(!shown.length){root.className='';root.innerHTML='<div class="empty"> <div style="font-size:38px">🛍️</div><h3>'+(products.length?'No matching products':'Your store is ready for its first product!')+'</h3><p>'+(products.length?'Try another search or category.':'Open Admin → unlock the dashboard → add your first product.')+'</p></div>';return;}
+ root.className='grid';root.innerHTML=shown.map(p=>`<article class="card"><div class="photo">${p.image?`<img src="${p.image}" alt="${safe(p.name)}">`:'<div class="placeholder">▧</div>'}</div><div class="info"><div class="category">${safe(p.category)}</div><h3>${safe(p.name)}</h3><div class="desc">${safe(p.description||'')}</div>${getVideoMarkup(p.video)}<div class="price">${money(p.price)} ${p.oldprice?`<span class="old">${money(p.oldprice)}</span>`:''}</div><a class="buy" href="${safe(p.url)}" target="_blank" rel="nofollow sponsored noopener">BUY ON AMAZON ↗</a></div></article>`).join('');
+}
+function setCategory(c){category=c;render()}
+function openAdmin(){document.getElementById('admin').style.display='block';document.getElementById('loginBox').style.display='block';document.getElementById('dashboard').style.display='none';document.getElementById('pin').value=''}
+function closeAdmin(){document.getElementById('admin').style.display='none'}
+function login(){if(document.getElementById('pin').value==='2468'){document.getElementById('loginBox').style.display='none';document.getElementById('dashboard').style.display='block';manage()}else alert('Incorrect PIN.')}
+function logout(){document.getElementById('dashboard').style.display='none';document.getElementById('loginBox').style.display='block';document.getElementById('pin').value=''}
+function resetForm(){document.getElementById('productForm').reset();document.getElementById('editId').value=''}
+document.getElementById('productForm').addEventListener('submit',async e=>{
+ e.preventDefault();const file=document.getElementById('image').files[0];let img='';
+ if(file){if(file.size>2*1024*1024){alert('Please choose an image smaller than 2 MB.');return;}img=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});}
+ const id=document.getElementById('editId').value;const old=products.find(p=>p.id===id);
+ const p={id:id||String(Date.now()),name:document.getElementById('pname').value.trim(),category:document.getElementById('pcat').value,price:document.getElementById('price').value,oldprice:document.getElementById('oldprice').value,description:document.getElementById('desc').value.trim(),url:document.getElementById('url').value.trim(),video:document.getElementById('video').value.trim(),image:img||(old?old.image:'')};
+ if(!/^https:\/\/(www\.)?amazon\./i.test(p.url)){if(!confirm('This link does not look like an Amazon URL. Save it anyway?'))return;}
+ if(id)products=products.map(x=>x.id===id?p:x);else products.unshift(p);
+ save();resetForm();manage();render();alert('Product saved in this browser.');
+});
+function manage(){const root=document.getElementById('manageList');if(!products.length){root.innerHTML='<p style="color:#667085;font-size:13px">No products added yet.</p>';return;}
+ root.innerHTML=products.map(p=>`<div class="manage-item">${p.image?`<img src="${p.image}">`:'<div style="width:48px;height:48px;background:#f2f3f4;border-radius:5px;display:grid;place-items:center">▧</div>'}<div class="grow"><strong>${safe(p.name)}</strong><small>${money(p.price)} · ${safe(p.category)}</small></div><button class="secondary" onclick="editProduct('${p.id}')">Edit</button><button class="danger" onclick="deleteProduct('${p.id}')">Delete</button></div>`).join('');
+}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;document.getElementById('editId').value=p.id;document.getElementById('pname').value=p.name;document.getElementById('pcat').value=p.category;document.getElementById('price').value=p.price;document.getElementById('oldprice').value=p.oldprice;document.getElementById('desc').value=p.description;document.getElementById('url').value=p.url;document.getElementById('video').value=p.video||'';document.getElementById('image').value='';document.getElementById('pname').scrollIntoView({behavior:'smooth',block:'center'});}
+function deleteProduct(id){if(confirm('Delete this product?')){products=products.filter(p=>p.id!==id);save();manage();render();}}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')render()});
+render();
+</script></body></html>
